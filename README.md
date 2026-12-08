@@ -1,8 +1,11 @@
 # editor-assets
 Creatorlink editor static assets
 
-## 견본 사진 · 영상 주소 규칙 (261119)
-- slide · board · text · gallery(product_peace · product_still 제외) 견본은 이 저장소가 아니라 editor.html 의 `CL_ASSET`(사이트 저장소 https://storage.googleapis.com/i.addblock.net/)을 쓴다.
-- content-sample 은 editor.html 의 `CN_CL` 목록에 있는 파일만 `CL_ASSET`, 나머지는 이 저장소.
-- 이 저장소의 해당 사본은 옛 편집기 파일용으로 잠시 남겨 둔 것 — 새 블록에서 이 주소를 쓰지 않는다.
-- 이 저장소에 두는 것: 편집기에서 만든 자산(ba/ · help/ · 폰트)과 사이트에 없는 견본(content-sample 대부분 · image-sample · etc-sample · gallery-sample/sample/product_*).
+## 올리는 형식 (261208)
+- 사진은 **webp**, 영상은 **mp4** 만 새로 올린다. jpg · png · gif · mov 는 올리지 않는다(자세한 기준 · 변환 명령: [AGENTS.md](AGENTS.md)).
+- 푸시 · PR 때 자동 검사(`.github/workflows/asset-check.yml`)가 새 파일 형식을 확인한다.
+
+## 견본 사진 · 영상 주소 규칙 (261208 수정)
+- 편집기 견본은 모두 이 저장소 기준이다. 사내 저장소(i.addblock.net) 주소를 직접 쓰지 않는다.
+- 좌측 사이트(사내 저장소) 견본: `img/addblock/`(사내 저장소와 같은 하위 경로 · 사진 webp · 영상 mp4). editor.html 은 `abWebp('sample/…jpg')` · `CL_ASSET+'…'`(= 이 저장소 `img/addblock/`)로 부른다.
+- 그 밖: 편집기에서 만든 자산(ba/ · help/ · 폰트)과 견본(content-sample · image-sample · etc-sample · gallery-sample 등).
