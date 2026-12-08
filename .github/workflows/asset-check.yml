@@ -1,0 +1,21 @@
+# 새로 추가한 파일 형식 검사(사진 webp · 영상 mp4) — 규칙: AGENTS.md · 검사: tools/asset-check.sh
+name: asset-check
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 새 파일 형식 검사
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE" ]; then RANGE="$BASE...HEAD"
+          elif [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then RANGE="$BEFORE..HEAD"
+          else RANGE="HEAD~1..HEAD"; fi
+          sh tools/asset-check.sh "$RANGE"
